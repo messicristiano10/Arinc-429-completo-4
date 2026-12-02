@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARINC 429 - CRUD Instrumentos y Envíos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Sistema ARINC 429 (32 Bits) — Instrumentos y Envíos</h1>
+    <p>Validación de rango, codificación 32 bits, puerto serial y salida de tensión por auricular</p>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>1. CRUD de Instrumentos Aeronáuticos</h2>
+      <form id="form-instrumento">
+        <input type="hidden" id="inst-id" />
+        <label>Nombre del instrumento
+          <input type="text" id="inst-nombre" placeholder="Ej: Altímetro Barométrico" required />
+        </label>
+        <div class="row">
+          <label>Label (Octal)
+            <input type="text" id="inst-label" value="204" maxlength="3" required />
+          </label>
+          <label>SDI (0-3)
+            <input type="number" id="inst-sdi" value="0" min="0" max="3" required />
+          </label>
+          <label>Unidad
+            <input type="text" id="inst-unidad" placeholder="ft, kt, °" />
+          </label>
+        </div>
+        <div class="row">
+          <label>Mínimo
+            <input type="number" step="any" id="inst-min" required />
+          </label>
+          <label>Máximo
+            <input type="number" step="any" id="inst-max" required />
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="btn-guardar-inst">Guardar Instrumento</button>
+          <button type="button" id="btn-cancelar-inst" class="secondary">Cancelar</button>
+        </div>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Instrumento</th>
+            <th>Label</th>
+            <th>Rango</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-instrumentos"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>2. CRUD de Envíos ARINC 429</h2>
+      <form id="form-envio">
+        <input type="hidden" id="envio-id" />
+        <label>Instrumento
+          <select id="envio-instrumento" required></select>
+        </label>
+        <div class="row">
+          <label>Valor a enviar
+            <input type="number" step="any" id="envio-valor" required />
+          </label>
+          <label>Puerto Serial
+            <select id="puerto-serial">
+              <option value="SIMULADO">SIMULADO</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="btn-enviar">Codificar y Enviar</button>
+          <button type="button" id="btn-cancelar-envio" class="secondary">Cancelar</button>
+          <button type="button" id="btn-reproducir-audio" class="audio-btn">🔊 Emitir por Auricular</button>
+        </div>
+      </form>
+
+      <div id="mensaje-estado" class="msg"></div>
+
+      <div id="visor-arinc" class="visor">
+        <h3>Último Código ARINC 429 Generado</h3>
+        <p><strong>Binario (32 bits):</strong> <code id="out-bin">-</code></p>
+        <p><strong>Hexadecimal:</strong> <code id="out-hex">-</code></p>
+        <p><strong>Salida Auricular / Tensión estimada:</strong> <code id="out-audio">-</code></p>
+        <p><strong>Estado Puerto Serial:</strong> <code id="out-serial">-</code></p>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Instrumento</th>
+            <th>Valor</th>
+            <th>Código 32 bits (Hex)</th>
+            <th>Audio (mV)</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-envios"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

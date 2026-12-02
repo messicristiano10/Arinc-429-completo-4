@@ -1,0 +1,68 @@
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+body { margin: 0; background: #0f172a; color: #e2e8f0; }
+header { background: #1e293b; padding: 16px 24px; border-bottom: 1px solid #334155; }
+header h1 { margin: 0 0 4px; font-size: 1.35rem; }
+header p { margin: 0; color: #94a3b8; font-size: 0.9rem; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+h2 { margin-top: 0; font-size: 1.1rem; color: #38bdf8; }
+form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: #cbd5e1; }
+input, select {
+  padding: 8px 10px;
+  border-radius: 5px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 5px;
+  background: #0284c7;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #0369a1; }
+button.secondary { background: #475569; }
+button.audio-btn { background: #059669; }
+button.audio-btn:hover { background: #047857; }
+button.danger { background: #dc2626; padding: 5px 9px; font-size: 0.8rem; }
+button.edit { background: #d97706; padding: 5px 9px; font-size: 0.8rem; }
+
+.msg { min-height: 20px; margin-bottom: 10px; font-size: 0.9rem; font-weight: bold; }
+.msg.ok { color: #4ade80; }
+.msg.err { color: #f87171; }
+
+.visor {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 14px;
+  font-size: 0.88rem;
+}
+.visor p { margin: 5px 0; }
+code { color: #7dd3fc; word-break: break-all; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td { border-bottom: 1px solid #334155; padding: 8px 6px; text-align: left; }
+th { color: #94a3b8; }

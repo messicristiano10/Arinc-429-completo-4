@@ -1,0 +1,15 @@
+{
+  "name": "arinc-429-completo",
+  "version": "1.0.0",
+  "description": "CRUD de instrumentos y envios ARINC 429 con MySQL, puerto serial y salida de audio",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5",
+    "serialport": "^13.0.0"
+  }
+}
